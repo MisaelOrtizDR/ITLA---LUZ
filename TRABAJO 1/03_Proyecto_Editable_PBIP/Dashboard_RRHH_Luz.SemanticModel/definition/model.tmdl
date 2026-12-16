@@ -1,0 +1,27 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parametros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Datos
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["pRutaDatos","BD_Empleados","BD_Sueldo","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Medidas
+ref table BD_Empleados
+ref table BD_Sueldo
+
+ref cultureInfo es-DO

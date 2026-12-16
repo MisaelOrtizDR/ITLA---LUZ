@@ -1,0 +1,7 @@
+expression pRutaDatos = "C:\Users\pedro\Documents\Misael\ITLA\LUZ - ITLA\datos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 41a9c0e2-51b4-4d8e-a731-8b20c1d4f001
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Text

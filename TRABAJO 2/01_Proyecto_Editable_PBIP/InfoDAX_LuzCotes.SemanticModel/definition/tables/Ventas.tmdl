@@ -1,0 +1,87 @@
+table Ventas
+	lineageTag: bb22cc33-0002-4000-8000-000000000001
+
+	column IdVenta
+		dataType: int64
+		formatString: 0
+		lineageTag: bb22cc33-0002-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: IdVenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bb22cc33-0002-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IdCliente
+		dataType: int64
+		formatString: 0
+		lineageTag: bb22cc33-0002-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: bb22cc33-0002-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: bb22cc33-0002-4000-8000-000000000006
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioUnitario
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bb22cc33-0002-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: PrecioUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto = Ventas[Cantidad] * Ventas[PrecioUnitario]
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bb22cc33-0002-4000-8000-000000000008
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\pedro\Documents\Misael\ITLA\LUZ - ITLA\TRABAJO 2\InfoDAX.xlsx"), null, true),
+				    Ventas_Sheet = Origen{[Item="Ventas",Kind="Sheet"]}[Data],
+				    EncabezadosPromovidos = Table.PromoteHeaders(Ventas_Sheet, [PromoteAllScalars=true]),
+				    TipoFechaRegional = Table.TransformColumnTypes(EncabezadosPromovidos, {{"Fecha", type date}}, "es-DO"),
+				    TipoCambiado = Table.TransformColumnTypes(TipoFechaRegional, {
+				        {"IdVenta", Int64.Type},
+				        {"IdCliente", Int64.Type},
+				        {"Producto", type text},
+				        {"Cantidad", Int64.Type},
+				        {"PrecioUnitario", Int64.Type}
+				    })
+				in
+				    TipoCambiado
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table

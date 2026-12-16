@@ -1,0 +1,3 @@
+relationship 8b1e4d20-6c3a-4f91-9e12-1a4b7c8d9e01
+	fromColumn: BD_Sueldo.'ID Empleado'
+	toColumn: BD_Empleados.'ID Empleado'

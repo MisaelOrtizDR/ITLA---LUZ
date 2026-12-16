@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "InfoDAX_LuzCotes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11a2b3c4-d5e6-4f70-8a9b-0c1d2e3f4a01"
+  }
+}

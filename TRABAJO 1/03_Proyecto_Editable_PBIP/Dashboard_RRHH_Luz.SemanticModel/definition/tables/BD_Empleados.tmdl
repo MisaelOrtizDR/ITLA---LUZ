@@ -1,0 +1,109 @@
+table BD_Empleados
+	lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000101
+
+	column 'ID Empleado'
+		dataType: string
+		isKey
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000102
+		summarizeBy: none
+		sourceColumn: ID Empleado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Empleado
+		dataType: string
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000103
+		summarizeBy: none
+		sourceColumn: Empleado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000104
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha Nacimiento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000105
+		summarizeBy: none
+		sourceColumn: Fecha Nacimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sexo
+		dataType: string
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000106
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000107
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posición
+		dataType: string
+		lineageTag: 1b2c3d4e-1001-4a11-8b22-000000000108
+		summarizeBy: none
+		sourceColumn: Posición
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_Empleados = m
+		mode: import
+		queryGroup: Datos
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\BD_Empleados.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    EncabezadosPromovidos = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    FilasFiltradas = Table.SelectRows(EncabezadosPromovidos, each [Employee Number] <> null and [Employee Number] <> ""),
+				    DuplicadosQuitados = Table.Distinct(FilasFiltradas, {"Employee Number"}),
+				    TextoRecortado = Table.TransformColumns(DuplicadosQuitados, {
+				        {"Employee Number", Text.Trim, type text},
+				        {"Employee Name", each Text.Trim(Text.Clean(_)), type text},
+				        {"State", Text.Trim, type text},
+				        {"Sex", Text.Trim, type text},
+				        {"Department", Text.Trim, type text},
+				        {"Position", Text.Trim, type text}
+				    }),
+				    DobleEspacioCorregido = Table.ReplaceValue(TextoRecortado, "  ", " ", Replacer.ReplaceText, {"Employee Name"}),
+				    DeptoCorregido = Table.ReplaceValue(DobleEspacioCorregido, "Information Technlogy", "Information Technology", Replacer.ReplaceText, {"Department"}),
+				    SexoFemenino = Table.ReplaceValue(DeptoCorregido, "Female", "Femenino", Replacer.ReplaceValue, {"Sex"}),
+				    SexoMasculino = Table.ReplaceValue(SexoFemenino, "Male", "Masculino", Replacer.ReplaceValue, {"Sex"}),
+				    ColumnasRenombradas = Table.RenameColumns(SexoMasculino, {
+				        {"Employee Number", "ID Empleado"},
+				        {"Employee Name", "Empleado"},
+				        {"State", "Estado"},
+				        {"DOB", "Fecha Nacimiento"},
+				        {"Sex", "Sexo"},
+				        {"Department", "Departamento"},
+				        {"Position", "Posición"}
+				    }),
+				    TipoCambiado = Table.TransformColumnTypes(ColumnasRenombradas, {
+				        {"ID Empleado", type text},
+				        {"Empleado", type text},
+				        {"Estado", type text},
+				        {"Fecha Nacimiento", type date},
+				        {"Sexo", type text},
+				        {"Departamento", type text},
+				        {"Posición", type text}
+				    }, "es-ES")
+				in
+				    TipoCambiado
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table

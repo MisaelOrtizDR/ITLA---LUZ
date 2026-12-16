@@ -1,0 +1,19 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Clientes","Ventas","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Medidas
+ref table Clientes
+ref table Ventas
+
+ref cultureInfo es-DO

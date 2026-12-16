@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_RRHH_Luz"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c2e8a11-3d44-4f19-b812-60d1c5e8a202"
+  }
+}

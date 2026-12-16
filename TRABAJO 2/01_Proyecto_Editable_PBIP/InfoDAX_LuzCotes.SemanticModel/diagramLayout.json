@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 120,
+            "y": 140
+          },
+          "nodeIndex": "Clientes",
+          "nodeLineageTag": "aa11bb22-0001-4000-8000-000000000001",
+          "size": {
+            "height": 210,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 520,
+            "y": 140
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "bb22cc33-0002-4000-8000-000000000001",
+          "size": {
+            "height": 270,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 880,
+            "y": 140
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "cc33dd44-0003-4000-8000-000000000001",
+          "size": {
+            "height": 240,
+            "width": 240
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100.0,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

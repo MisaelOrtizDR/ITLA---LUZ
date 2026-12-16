@@ -1,0 +1,43 @@
+table BD_Sueldo
+	lineageTag: 2b2c3d4e-2001-4a11-8b22-000000000201
+
+	column 'ID Empleado'
+		dataType: string
+		isHidden
+		lineageTag: 2b2c3d4e-2001-4a11-8b22-000000000202
+		summarizeBy: none
+		sourceColumn: ID Empleado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sueldo
+		dataType: int64
+		isHidden
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 2b2c3d4e-2001-4a11-8b22-000000000203
+		summarizeBy: sum
+		sourceColumn: Sueldo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_Sueldo = m
+		mode: import
+		queryGroup: Datos
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\BD_Sueldo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    EncabezadosPromovidos = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    FilasFiltradas = Table.SelectRows(EncabezadosPromovidos, each [Employee Number] <> null and [Employee Number] <> ""),
+				    DuplicadosQuitados = Table.Distinct(FilasFiltradas, {"Employee Number"}),
+				    TextoRecortado = Table.TransformColumns(DuplicadosQuitados, {{"Employee Number", Text.Trim, type text}}),
+				    ColumnasRenombradas = Table.RenameColumns(TextoRecortado, {{"Employee Number", "ID Empleado"}}),
+				    TipoCambiado = Table.TransformColumnTypes(ColumnasRenombradas, {
+				        {"ID Empleado", type text},
+				        {"Sueldo", Int64.Type}
+				    }, "en-US")
+				in
+				    TipoCambiado
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table

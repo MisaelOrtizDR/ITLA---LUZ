@@ -1,0 +1,56 @@
+table Clientes
+	lineageTag: aa11bb22-0001-4000-8000-000000000001
+
+	column IdCliente
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: aa11bb22-0001-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCliente
+		dataType: string
+		lineageTag: aa11bb22-0001-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: NombreCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: aa11bb22-0001-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: aa11bb22-0001-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\pedro\Documents\Misael\ITLA\LUZ - ITLA\TRABAJO 2\InfoDAX.xlsx"), null, true),
+				    Clientes_Sheet = Origen{[Item="Clientes",Kind="Sheet"]}[Data],
+				    EncabezadosPromovidos = Table.PromoteHeaders(Clientes_Sheet, [PromoteAllScalars=true]),
+				    TipoCambiado = Table.TransformColumnTypes(EncabezadosPromovidos, {
+				        {"IdCliente", Int64.Type},
+				        {"NombreCliente", type text},
+				        {"Ciudad", type text},
+				        {"Segmento", type text}
+				    })
+				in
+				    TipoCambiado
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,39 @@
+table Medidas
+	lineageTag: cc33dd44-0003-4000-8000-000000000001
+
+	measure 'Clientes Activos' = DISTINCTCOUNT ( Ventas[IdCliente] )
+		formatString: #,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000002
+
+	measure 'Total Ventas' = SUM ( Ventas[Monto] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000003
+
+	measure 'Ventas Acumuladas' = CALCULATE ( [Total Ventas], FILTER ( ALL ( Ventas[Fecha] ), Ventas[Fecha] <= MAX ( Ventas[Fecha] ) ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000004
+
+	measure 'Venta Promedio por Cliente' = DIVIDE ( [Total Ventas], [Clientes Activos] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000005
+
+	measure 'Venta Máxima' = MAX ( Ventas[Monto] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000006
+
+	measure 'Venta Mínima' = MIN ( Ventas[Monto] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cc33dd44-0003-4000-8000-000000000007
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    ColumnasQuitadas = Table.RemoveColumns(Origen, {"Columna1"})
+				in
+				    ColumnasQuitadas
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table
