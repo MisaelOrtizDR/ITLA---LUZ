@@ -1,0 +1,48 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 160,
+            "y": 100
+          },
+          "nodeIndex": "Abba_Songs",
+          "nodeLineageTag": "dd11ee22-0001-4000-8000-000000000001",
+          "size": {
+            "height": 220,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 100
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "ee22ff33-0002-4000-8000-000000000001",
+          "size": {
+            "height": 180,
+            "width": 230
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100.0,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

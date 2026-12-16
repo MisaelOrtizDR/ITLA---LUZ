@@ -1,0 +1,18 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Abba_Songs","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Medidas
+ref table Abba_Songs
+
+ref cultureInfo es-DO

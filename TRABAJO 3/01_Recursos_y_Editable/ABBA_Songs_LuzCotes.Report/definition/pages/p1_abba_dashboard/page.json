@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "p1_abba_dashboard",
+  "displayName": "Catálogo ABBA",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF2FF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "flt_pagina_anio_abba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Abba_Songs"
+              }
+            },
+            "Property": "Año Lanzamiento"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "Abba_Songs",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "a"
+                        }
+                      },
+                      "Property": "Año Lanzamiento"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1973L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "v02_slicer_decada",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v03_slicer_tipo",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v07_bar_album",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v08_line_anio",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v09_donut_tipo",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v10_tabla_canciones",
+      "target": "v04_kpi_total_fijo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v07_bar_album",
+      "target": "v08_line_anio",
+      "type": "DataFilter"
+    },
+    {
+      "source": "v09_donut_tipo",
+      "target": "v07_bar_album",
+      "type": "HighlightFilter"
+    }
+  ]
+}

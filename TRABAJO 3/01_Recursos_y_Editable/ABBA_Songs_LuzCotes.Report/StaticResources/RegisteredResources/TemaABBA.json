@@ -1,0 +1,41 @@
+{
+  "name": "TemaABBA",
+  "dataColors": [
+    "#312E81",
+    "#F59E0B",
+    "#2563EB",
+    "#DB2777",
+    "#0D9488",
+    "#6366F1",
+    "#7C3AED",
+    "#64748B"
+  ],
+  "background": "#EEF2FF",
+  "foreground": "#1E1B4B",
+  "tableAccent": "#F59E0B",
+  "good": "#0D9488",
+  "neutral": "#F59E0B",
+  "bad": "#DB2777",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1B4B"
+    },
+    "title": {
+      "fontSize": 11.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1B4B"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#312E81"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#334155"
+    }
+  }
+}

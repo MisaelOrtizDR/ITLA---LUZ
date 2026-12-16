@@ -1,0 +1,78 @@
+table Abba_Songs
+	lineageTag: dd11ee22-0001-4000-8000-000000000001
+
+	column Canción
+		dataType: string
+		lineageTag: dd11ee22-0001-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: Canción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Álbum
+		dataType: string
+		lineageTag: dd11ee22-0001-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: Álbum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Lanzamiento'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd11ee22-0001-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: Año Lanzamiento
+
+		annotation SummarizationSetBy = User
+
+	column 'Tipo Lanzamiento'
+		dataType: string
+		lineageTag: dd11ee22-0001-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: Tipo Lanzamiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Década
+		dataType: string
+		lineageTag: dd11ee22-0001-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: Década
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Abba_Songs = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\pedro\Documents\Misael\ITLA\LUZ - ITLA\TRABAJO 3\List of Abba songs.xlsx"), null, true),
+				    Hoja = Origen{[Item="Abba songs",Kind="Sheet"]}[Data],
+				    EncabezadosPromovidos = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    FilasFiltradas = Table.SelectRows(EncabezadosPromovidos, each [Song title] <> null and [Song title] <> ""),
+				    NulosReemplazados = Table.ReplaceValue(FilasFiltradas, null, "Sin álbum / Sencillo", Replacer.ReplaceValue, {"Album(s)"}),
+				    VaciosReemplazados = Table.ReplaceValue(NulosReemplazados, "", "Sin álbum / Sencillo", Replacer.ReplaceValue, {"Album(s)"}),
+				    LimpiarCr = Table.ReplaceValue(VaciosReemplazados, "_x000D_", "", Replacer.ReplaceText, {"Album(s)"}),
+				    TextoLimpio = Table.TransformColumns(LimpiarCr, {
+				        {"Song title", each Text.Trim(Text.Clean(_)), type text},
+				        {"Album(s)", each Text.Trim(Text.Clean(_)), type text}
+				    }),
+				    DobleEspacio = Table.ReplaceValue(TextoLimpio, "  ", " ", Replacer.ReplaceText, {"Album(s)"}),
+				    ColumnasRenombradas = Table.RenameColumns(DobleEspacio, {
+				        {"Song title", "Canción"},
+				        {"Album(s)", "Álbum"},
+				        {"Release Year", "Año Lanzamiento"}
+				    }),
+				    TipoAnio = Table.TransformColumnTypes(ColumnasRenombradas, {
+				        {"Canción", type text},
+				        {"Álbum", type text},
+				        {"Año Lanzamiento", Int64.Type}
+				    }),
+				    ColTipo = Table.AddColumn(TipoAnio, "Tipo Lanzamiento", each if Text.Contains(Text.Lower([Álbum]), "single") or Text.Contains(Text.Lower([Álbum]), "b-side") or Text.Contains(Text.Lower([Álbum]), "hits") or Text.Contains(Text.Lower([Álbum]), "gold") or Text.Contains(Text.Lower([Álbum]), "thank you") or [Álbum] = "Sin álbum / Sencillo" then "Sencillo / Recopilatorio" else "Álbum de Estudio", type text),
+				    ColDecada = Table.AddColumn(ColTipo, "Década", each if [Año Lanzamiento] < 1980 then "Años 70 (1973–1979)" else if [Año Lanzamiento] < 1990 then "Años 80 (1980–1982)" else "Años 90+ (1993–2018)", type text)
+				in
+				    ColDecada
+
+	annotation PBI_NavigationStepName = Navegacion
+
+	annotation PBI_ResultType = Table
